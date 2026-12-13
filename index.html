@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>CS Practice Lab</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6fa;
+      color: #17243a;
+      font:
+        16px/1.6 system-ui,
+        sans-serif;
+    }
+    header {
+      background: #17243a;
+      color: white;
+      padding: 32px max(5%, calc((100% - 1000px) / 2));
+    }
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+    }
+    h1 {
+      margin: 0;
+    }
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 24px;
+    }
+    button,
+    select,
+    textarea {
+      font: inherit;
+    }
+    button,
+    select {
+      padding: 10px 16px;
+      border: 1px solid #ccd4e0;
+      border-radius: 8px;
+      background: white;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: #4263eb;
+    }
+    button.primary {
+      background: #3455db;
+      color: white;
+      border-color: #3455db;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .panel {
+      background: white;
+      border: 1px solid #dce2ec;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #18243a;
+      color: #e8efff;
+      padding: 18px;
+      border-radius: 10px;
+      font: 14px/1.6 monospace;
+    }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 12px;
+      border: 1px solid #b7c3d5;
+      border-radius: 8px;
+      font-family: monospace;
+    }
+    .option {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+    }
+    .selected {
+      background: #e4ebff;
+      border-color: #3455db;
+    }
+    .good {
+      color: #146b42;
+    }
+    .bad {
+      color: #a52a35;
+    }
+    .muted {
+      color: #627087;
+    }
+    progress {
+      width: 100%;
+      accent-color: #3455db;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    #feedback {
+      white-space: pre-wrap;
+      margin-top: 16px;
+    }
+    footer {
+      font-size: 13px;
+      color: #627087;
+    }
+    .pixels {
+      display: grid;
+      gap: 1px;
+      width: max-content;
+      max-width: 100%;
+      margin: 12px 0;
+    }
+    .pixel {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 0;
+      border: 1px solid #aab4c4;
+    }
+    .black {
+      background: #111;
+    }
+    .white {
+      background: white;
+    }
+    .lab {
+      background: #f4f6fa;
+      padding: 16px;
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+    .lab button {
+      margin: 4px;
+    }
+    .lab canvas {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      margin: 8px 0;
+    }
+    .lab .pixelated {
+      image-rendering: pixelated;
+      width: 240px;
+      max-width: 100%;
+      aspect-ratio: 1;
+    }
+    .pixelgrid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: min(100%, 280px);
+      gap: 2px;
+    }
+    .pixelgrid button {
+      aspect-ratio: 1;
+      padding: 0;
+      margin: 0;
+      border-radius: 0;
+    }
+    .pixelgrid .black {
+      background: #111;
+    }
+    .labpair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .labpair img {
+      width: 100%;
+      display: block;
+    }
+    .lab input[type="range"] {
+      width: 100%;
+      margin-top: 12px;
+    }
+  </style>
+  <header>
+    <h1>CS Practice Lab</h1>
+    <div>Units 1–4 · Learn, trace, debug and build</div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <select id="unit" aria-label="Unit">
+        <option value="0">All units</option>
+        <option value="1">1 · Digital information</option>
+        <option value="2">2 · Internet</option>
+        <option value="3">3 · App development</option>
+        <option value="4">4 · JavaScript</option></select
+      ><select id="mode" aria-label="Mode">
+        <option value="all">All activities</option>
+        <option value="advanced">Advanced JavaScript Lab</option>
+        <option value="image">Image Lab</option>
+        <option value="quiz">Theory quiz</option>
+        <option value="output">Predict / calculate</option>
+        <option value="stack">Call stack</option>
+        <option value="debug">Debugging</option>
+        <option value="build">Code selection</option></select
+      ><button id="shuffle">Shuffle session</button
+      ><button id="reset">Reset progress</button>
+    </div>
+    <div class="panel">
+      <div id="stats"></div>
+      <progress id="progress" value="0" max="1"></progress>
+    </div>
+    <section class="panel" id="task"></section>
+    <footer>
+      Original practice inspired by Code.org CSP. App Lab code assumes matching
+      interface IDs. Progress stays in this browser. Teacher solutions are
+      visible on request; this is practice, not a secure exam.
+    </footer>
+  </main>
+  <script src="questions.js"></script>
+  <script src="image-lab.js"></script>
+  <script src="robot-lab.js"></script>
+  <script src="advanced.js"></script>
+  <script src="app.js"></script>
+</html>

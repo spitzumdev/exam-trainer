@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #17243b;
+  font:
+    16px/1.6 system-ui,
+    sans-serif;
+}
+header {
+  background: #142c46;
+  color: white;
+  padding: 32px max(5%, calc((100% - 1000px) / 2));
+}
+h1 {
+  font-size: 38px;
+  margin: 0;
+}
+header p {
+  margin: 0 0 15px;
+}
+small {
+  letter-spacing: 2px;
+}
+main {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+nav,
+#topics,
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #17243b;
+  border-radius: 8px;
+  padding: 9px 15px;
+}
+button.active,
+button.primary {
+  background: #176b73;
+  color: white;
+  border-color: #176b73;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+article {
+  background: white;
+  border: 1px solid #dbe3ec;
+  border-radius: 16px;
+  padding: clamp(16px, 4vw, 32px);
+}
+h2 {
+  margin-top: 0;
+}
+pre,
+textarea {
+  background: #142c46;
+  color: #e4f5ff;
+  padding: 16px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 15px/1.6 monospace;
+}
+textarea,
+input {
+  width: 100%;
+  border: 1px solid #aab8c8;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+  margin: 8px 0 16px;
+}
+textarea {
+  font-family: monospace;
+  min-height: 100px;
+}
+.choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 8px 0;
+}
+.good {
+  color: #087647;
+}
+.bad {
+  color: #b42318;
+}
+.note {
+  background: #eef6f7;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.pixels {
+  display: grid;
+  gap: 2px;
+  max-width: 280px;
+  margin: 16px 0;
+}
+.pixels button {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 2px;
+  min-width: 0;
+}
+footer {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 16px;
+  color: #526478;
+  font-size: 13px;
+}
+progress {
+  width: 100%;
+  accent-color: #40c4b8;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #e9a23b;
+  outline-offset: 2px;
+}
